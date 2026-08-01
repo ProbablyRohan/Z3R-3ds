@@ -28,6 +28,11 @@
 #include "audio.h"
 #include "android_logging.h"
 
+
+#ifdef __3DS__
+#include <3ds.h>
+#endif
+
 static bool g_run_without_emu = 0;
 
 // Dual-screen UI (second_screen_sdl.c); stubbed on Android
@@ -303,6 +308,12 @@ void OpenGLRenderer_Create(struct RendererFuncs *funcs, bool use_opengl_es);
 
 //#undef main
 int main(int argc, char** argv) {
+#if __3DS__
+  gfxInitDefault();
+//  consoleInit(GFX_BOTTOM, NULL);
+  osSetSpeedupEnable(true);
+  chdir("sdmc:/3ds/zelda3/");
+#endif
   argc--, argv++;
   const char *config_file = NULL;
   if (argc >= 2 && strcmp(argv[0], "--config") == 0) {

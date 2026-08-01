@@ -108,7 +108,11 @@ void RenderText_Draw_BorderIncremental();
 void RenderText_Draw_CharacterTilemap();
 void RenderText_Draw_MessageCharacters();
 void RenderText_Draw_Finish();
+#ifdef __3DS__
+void VWF_RenderSingle(int c);
+#else
 void VWF_RenderSingle();
+#endif
 void RenderText_Draw_Choose2LowOr3();
 void RenderText_Draw_ChooseItem();
 void RenderText_FindYItem_Previous();

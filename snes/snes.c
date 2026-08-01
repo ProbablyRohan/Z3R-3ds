@@ -30,7 +30,11 @@ Snes* snes_init(uint8_t *ram) {
   snes->cpu = cpu_init(snes, 0);
   snes->apu = apu_init();
   snes->dma = dma_init(snes);
+#ifdef __3DS__
+  snes->ppu = ppu_init();
+#else
   snes->ppu = ppu_init(snes);
+#endif
   snes->cart = cart_init(snes);
   snes->input1 = input_init(snes);
   snes->input2 = input_init(snes);
