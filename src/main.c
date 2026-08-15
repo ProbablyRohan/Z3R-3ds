@@ -584,6 +584,7 @@ static const struct RendererFuncs kSdlRendererFuncs  = {
  * implementation of the same vtable; `use_opengl_es` selects between
  * desktop OpenGL and OpenGL ES. */
 void OpenGLRenderer_Create(struct RendererFuncs *funcs, bool use_opengl_es);
+void Citro3DRenderer_Create(struct RendererFuncs *funcs);
 
 /* SDL on some platforms (notably Windows) macro-replaces `main` with
  * `SDL_main`. We undef it here so the linker sees a plain main that the
@@ -709,6 +710,7 @@ int main(int argc, char** argv) {
 
   /* Wire up the renderer vtable. The OpenGL backend additionally needs
    * SDL_WINDOW_OPENGL on the window flags so SDL creates a GL context. */
+#ifndef __3DS__
   if (g_config.output_method == kOutputMethod_OpenGL ||
       g_config.output_method == kOutputMethod_OpenGL_ES) {
     g_win_flags |= SDL_WINDOW_OPENGL;
@@ -716,6 +718,10 @@ int main(int argc, char** argv) {
   } else {
     g_renderer_funcs = kSdlRendererFuncs;
   }
+#else
+// force to use our custom renderer
+Citro3DRenderer_Create(&g_renderer_funcs);
+#endif
 
   SDL_Window* window = SDL_CreateWindow(kWindowTitle, SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, window_width, window_height, g_win_flags);
   if(window == NULL) {
